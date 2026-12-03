@@ -7,12 +7,140 @@
       "logo": "microsoft",
       "vulnerabilities": [
         {
+          "cve": "CVE-2026-122984",
+          "title": "Windows Universal Disk Format File System Driver (UDFS) Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "UDFS"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122984"
+        },
+        {
+          "cve": "CVE-2026-122183",
+          "title": "Windows Kernel Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "Kernel"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122183"
+        },
+        {
+          "cve": "CVE-2026-119928",
+          "title": "Windows PrintWorkflowUserSvc Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "Service"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119928"
+        },
+        {
+          "cve": "CVE-2026-119840",
+          "title": "Windows Universal Disk Format File System Driver (UDFS) Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "medium",
+          "tags": ["Windows", "LPE", "UDFS"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119840"
+        },
+        {
+          "cve": "CVE-2026-118297",
+          "title": "Microsoft Office Excel Remote Code Execution Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Office", "RCE", "Excel"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118297"
+        },
+        {
+          "cve": "CVE-2026-113772",
+          "title": "Windows Redirected Drive Buffering Information Disclosure Vulnerability",
+          "description": "",
+          "severity": "medium",
+          "tags": ["Windows", "Information Disclosure", "Redirected Drive Buffering"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-113772"
+        },
+        {
+          "cve": "CVE-2026-113751",
+          "title": "Windows Fast FAT Driver Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "FAT"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-113751"
+        },
+        {
+          "cve": "CVE-2026-112971",
+          "title": "Windows SMB Client Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "SMB"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-112971"
+        },
+        {
+          "cve": "CVE-2026-112970",
+          "title": "Windows SMB Client Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "SMB"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-112970"
+        },
+        {
+          "cve": "CVE-2026-112799",
+          "title": "Windows Projected File System Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "ProjFS"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-112799"
+        },
+        {
+          "cve": "CVE-2026-112766",
+          "title": "Windows exFAT File System Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "exFAT"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-112766"
+        },
+        {
+          "cve": "CVE-2026-109495",
+          "title": "Microsoft Office SharePoint Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "medium",
+          "tags": ["SharePoint", "LPE"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109495"
+        },
+        {
           "cve": "CVE-2026-109453",
           "title": "Virtual Hard Disk (VHD) Miniport Driver Elevation of Privilege Vulnerability",
           "description": "",
           "severity": "high",
           "tags": ["Windows", "LPE", "VHD"],
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109453"
+        },
+        {
+          "cve": "CVE-2026-108414",
+          "title": "Windows Projected File System Filter Driver Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "ProjFS"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-108414"
+        },
+        {
+          "cve": "CVE-2026-108412",
+          "title": "Windows Redirected Drive Buffering System Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "Redirected Drive Buffering"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-108412"
+        },
+        {
+          "cve": "CVE-2026-105569",
+          "title": "Windows Cloud Files Mini Filter Driver Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "Cloud Files"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105569"
+        },
+        {
+          "cve": "CVE-2026-105552",
+          "title": "Windows Kernel Information Disclosure Vulnerability",
+          "description": "",
+          "severity": "medium",
+          "tags": ["Windows", "Information Disclosure", "Kernel"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105552"
         },
         {
           "cve": "CVE-2026-103555",
@@ -103,6 +231,14 @@
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-97750"
         },
         {
+          "cve": "CVE-2026-97745",
+          "title": "Microsoft Office Excel Remote Code Execution Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Office", "RCE", "Excel"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-97745"
+        },
+        {
           "cve": "CVE-2026-97743",
           "title": "Microsoft Office Excel Information Disclosure Vulnerability",
           "description": "",
@@ -167,6 +303,22 @@
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96185"
         },
         {
+          "cve": "CVE-2026-96117",
+          "title": "Windows LUA File Virtualization Filter Driver Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "LUAFV"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96117"
+        },
+        {
+          "cve": "CVE-2026-95989",
+          "title": "vhdmp.sys Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "VHD"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-95989"
+        },
+        {
           "cve": "CVE-2026-85372",
           "title": "Windows Kernel Elevation of Privilege Vulnerability",
           "description": "",
@@ -189,6 +341,22 @@
           "severity": "high",
           "tags": ["Windows", "LPE", "Service"],
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83886"
+        },
+        {
+          "cve": "CVE-2026-83696",
+          "title": "Windows Cloud Files Mini Filter Driver Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "Cloud Files"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83696"
+        },
+        {
+          "cve": "CVE-2026-81957",
+          "title": "Microsoft Excel Remote Code Execution Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Office", "RCE", "Excel"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-81957"
         },
         {
           "cve": "CVE-2026-81355",
@@ -223,6 +391,14 @@
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70306"
         },
         {
+          "cve": "CVE-2026-70291",
+          "title": "Microsoft Office Outlook Remote Code Execution Vulnerability",
+          "description": "",
+          "severity": "critical",
+          "tags": ["Office", "RCE", "Outlook"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70291"
+        },
+        {
           "cve": "CVE-2026-70263",
           "title": "Microsoft Office Word Information Disclosure Vulnerability",
           "description": "",
@@ -237,6 +413,14 @@
           "severity": "medium",
           "tags": ["SharePoint", "Information Disclosure"],
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70217"
+        },
+        {
+          "cve": "CVE-2026-69947",
+          "title": "Windows Overlay Filter Remote Code Execution Vulnerability",
+          "description": "",
+          "severity": "medium",
+          "tags": ["Windows", "RCE", "Overlay Filter"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69947"
         },
         {
           "cve": "CVE-2026-69915",
@@ -287,6 +471,14 @@
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69605"
         },
         {
+          "cve": "CVE-2026-69544",
+          "title": "Windows SMB Client Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "SMB"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69544"
+        },
+        {
           "cve": "CVE-2026-69417",
           "title": "Microsoft Office SharePoint Spoofing Vulnerability",
           "description": "",
@@ -311,12 +503,36 @@
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69380"
         },
         {
+          "cve": "CVE-2026-69371",
+          "title": "Windows Overlay Filter Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "Overlay Filter"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69371"
+        },
+        {
           "cve": "CVE-2026-69360",
           "title": "Microsoft Office Word Remote Code Execution Vulnerability",
           "description": "",
           "severity": "high",
           "tags": ["Office", "RCE", "Word"],
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69360"
+        },
+        {
+          "cve": "CVE-2026-69350",
+          "title": "Windows Overlay Filter Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "medium",
+          "tags": ["Windows", "LPE", "Overlay Filter"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69350"
+        },
+        {
+          "cve": "CVE-2026-69316",
+          "title": "Windows Overlay Filter Information Disclosure Vulnerability",
+          "description": "",
+          "severity": "medium",
+          "tags": ["Windows", "Information Disclosure", "Overlay Filter"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69316"
         },
         {
           "cve": "CVE-2026-69282",
@@ -351,6 +567,22 @@
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-68795"
         },
         {
+          "cve": "CVE-2026-68794",
+          "title": "Microsoft Excel Remote Code Execution Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Office", "RCE", "Excel"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-68794"
+        },
+        {
+          "cve": "CVE-2026-66810",
+          "title": "Microsoft Office Word Information Disclosure Vulnerability",
+          "description": "",
+          "severity": "medium",
+          "tags": ["Office", "Information Disclosure", "Word"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-66810"
+        },
+        {
           "cve": "CVE-2026-64916",
           "title": "Microsoft SharePoint Server Spoofing Vulnerability",
           "description": "",
@@ -381,6 +613,14 @@
           "severity": "high",
           "tags": ["Office", "RCE", "Graphics"],
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-63513"
+        },
+        {
+          "cve": "CVE-2026-62799",
+          "title": "Windows SMB Client Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "SMB"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62799"
         },
         {
           "cve": "CVE-2026-62741",
@@ -421,6 +661,14 @@
           "severity": "high",
           "tags": ["Windows", "LPE", "Service"],
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-61349"
+        },
+        {
+          "cve": "CVE-2026-56172",
+          "title": "Windows VHD miniport driver Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "VHD"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-56172"
         },
         {
           "cve": "CVE-2026-50490",

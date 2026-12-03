@@ -207,7 +207,9 @@ async function loadVulnerabilities() {
         const response = await fetch('vulnerabilities.json');
         const data = await response.json();
 
-        const totalCVEs = data.vendors.reduce((s, v) => s + v.vulnerabilities.length, 0);
+        const totalCVEs = data.vendors
+            .flatMap(vendor => vendor.vulnerabilities)
+            .filter(vuln => /^CVE-\d{4}-\d{4,}$/.test(vuln.cve)).length;
         const totalVendors = data.vendors.length;
 
         const totalEl = document.getElementById('summary-total-cves');
