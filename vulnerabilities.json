@@ -7,12 +7,60 @@
       "logo": "microsoft",
       "vulnerabilities": [
         {
+          "cve": "CVE-2026-137213",
+          "title": "Windows Kernel Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "Kernel"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-137213"
+        },
+        {
+          "cve": "CVE-2026-136564",
+          "title": "Visual Studio Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Visual Studio", "LPE"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-136564"
+        },
+        {
+          "cve": "CVE-2026-128150",
+          "title": "Storage Spaces Controller Information Disclosure Vulnerability",
+          "description": "",
+          "severity": "medium",
+          "tags": ["Windows", "Information Disclosure", "Storage Spaces"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-128150"
+        },
+        {
           "cve": "CVE-2026-122984",
           "title": "Windows Universal Disk Format File System Driver (UDFS) Elevation of Privilege Vulnerability",
           "description": "",
           "severity": "high",
           "tags": ["Windows", "LPE", "UDFS"],
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122984"
+        },
+        {
+          "cve": "CVE-2026-122897",
+          "title": "Windows Kernel Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "Kernel"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122897"
+        },
+        {
+          "cve": "CVE-2026-122742",
+          "title": "Windows CoreShell Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "CoreShell"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122742"
+        },
+        {
+          "cve": "CVE-2026-122738",
+          "title": "Windows Fast FAT Driver Elevation of Privilege Vulnerability",
+          "description": "",
+          "severity": "high",
+          "tags": ["Windows", "LPE", "FAT"],
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122738"
         },
         {
           "cve": "CVE-2026-122183",
