@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CVEs — DongJun Kim</title>
-    <link rel="stylesheet" href="/styles.css?v=20261208-cves">
+    <link rel="stylesheet" href="/styles.css?v=20261208-cve-styles">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
         </div>
     </nav>
 
-    <main class="wrap disclosure-page">
+    <main class="wrap">
         <header class="disclosure-header">
             <h1 class="page-title">Vulnerability Disclosures</h1>
             <p class="page-sub" id="disclosure-summary" role="status">Loading disclosures…</p>
@@ -47,8 +47,8 @@
                 </label>
             </div>
 
-            <div class="disclosure-panel">
-                <table class="disclosure-table" id="disclosure-table" aria-label="Vulnerability disclosures" tabindex="-1">
+            <div class="disclosure-results">
+                <table class="cve-table disclosure-table" id="disclosure-table" aria-label="Vulnerability disclosures" tabindex="-1">
                     <thead>
                         <tr>
                             <th class="disclosure-id" scope="col">

@@ -373,7 +373,6 @@ dl.contact dd { margin: 4px 0 0; }
 }
 .page-sub { margin: 0 0 8px; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-.disclosure-page { max-width: 1040px; }
 .disclosure-header { margin-bottom: 26px; }
 .disclosure-controls {
     display: flex;
@@ -381,31 +380,25 @@ dl.contact dd { margin: 4px 0 0; }
     align-items: center;
     justify-content: space-between;
     gap: 12px 16px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 }
-.vendor-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.vendor-filters { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .vendor-filters button, .disclosure-page-buttons button {
     display: inline-flex;
     align-items: center;
     min-height: 40px;
-    border: 1px solid var(--btn-border);
-    border-radius: 6px;
-    padding: 0 12px;
-    color: var(--body);
-    background: var(--pill-bg);
+    border: 0;
+    padding: 0;
+    color: var(--nav);
+    background: transparent;
     font: 500 0.875rem var(--sans);
     cursor: pointer;
 }
-.vendor-filters button:hover, .disclosure-page-buttons button:not(:disabled):hover {
-    border-color: var(--accent);
-    color: var(--link);
-}
+.vendor-filters button { border-bottom: 1px solid transparent; }
+.vendor-filters button:hover { color: var(--fg); }
 .vendor-filters button[aria-pressed="true"] {
-    border-color: var(--accent);
-    background: var(--surface);
-    color: var(--link);
-    font-weight: 600;
-    box-shadow: inset 0 -2px var(--accent);
+    border-bottom-color: var(--fg);
+    color: var(--fg);
 }
 .vendor-label { display: inline-flex; align-items: center; gap: 7px; }
 .vendor-logo { display: block; width: 16px; height: 16px; object-fit: contain; }
@@ -416,9 +409,9 @@ dl.contact dd { margin: 4px 0 0; }
     width: 100%;
     min-height: 40px;
     border: 1px solid var(--btn-border);
-    border-radius: 6px;
+    border-radius: 4px;
     padding: 0 12px;
-    background: var(--pill-bg);
+    background: transparent;
     color: var(--fg);
     font: 400 1rem var(--sans);
 }
@@ -434,21 +427,9 @@ dl.contact dd { margin: 4px 0 0; }
     clip-path: inset(50%);
     white-space: nowrap;
 }
-.disclosure-panel {
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    overflow: hidden;
-    background: var(--pill-bg);
-}
-.disclosure-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
-.disclosure-table th {
-    background: var(--surface);
-    color: var(--muted);
-    text-align: left;
-    font-size: 0.875rem;
-    padding: 0 16px;
-    border-bottom: 1px solid var(--rule);
-}
+.disclosure-results { border-top: 1px solid var(--rule-strong); }
+.disclosure-table { min-width: 0; table-layout: fixed; }
+.disclosure-table th { padding-block: 0; }
 .disclosure-table th button {
     display: inline-flex;
     gap: 6px;
@@ -460,7 +441,8 @@ dl.contact dd { margin: 4px 0 0; }
     background: transparent;
     color: inherit;
     font: inherit;
-    font-weight: 600;
+    letter-spacing: inherit;
+    text-transform: inherit;
     cursor: pointer;
 }
 .disclosure-table th button:hover, .disclosure-table th[aria-sort] { color: var(--link); }
@@ -479,17 +461,12 @@ dl.contact dd { margin: 4px 0 0; }
     opacity: 1;
 }
 .disclosure-table td {
-    padding: 10px 16px;
-    border-bottom: 1px solid var(--rule);
-    font-size: 0.9375rem;
+    padding-block: 10px;
     line-height: 1.45;
     vertical-align: middle;
     overflow-wrap: anywhere;
 }
-.disclosure-table tbody tr:hover { background: var(--bg); }
 .disclosure-table .disclosure-id { width: 11rem; }
-.disclosure-table td.disclosure-id { font: 500 0.875rem/1.4 var(--mono); }
-.disclosure-table td.disclosure-id a { text-underline-offset: 3px; }
 .disclosure-title { color: var(--body); }
 .disclosure-description, .disclosure-mobile-vendor {
     display: block;
@@ -502,18 +479,20 @@ dl.contact dd { margin: 4px 0 0; }
 .disclosure-table .disclosure-severity { width: 7rem; text-align: right; }
 .disclosure-severity .badge { text-transform: capitalize; white-space: nowrap; }
 .disclosure-mobile-vendor { display: none; }
-.disclosure-empty { padding: 22px 16px; margin: 0; color: var(--muted); }
+.disclosure-empty { padding: 22px 0; margin: 0; color: var(--muted); }
 .disclosure-pagination {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px 16px;
-    padding: 10px 16px;
+    padding-block: 8px;
 }
 .disclosure-pagination p { margin: 0; color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
-.disclosure-page-buttons { display: flex; gap: 8px; }
+.disclosure-page-buttons { display: flex; gap: 20px; }
 .disclosure-page-buttons[hidden] { display: none; }
+.disclosure-page-buttons button:not(:disabled) { color: var(--link); font-weight: 600; }
+.disclosure-page-buttons button:not(:disabled):hover { text-decoration: underline; }
 .disclosure-page-buttons button:disabled { opacity: .48; cursor: default; }
 
 .blog-empty { color: var(--muted); font-size: 16px; padding: 12px 0; }
@@ -608,8 +587,9 @@ a:focus-visible, button:focus-visible {
     .page-title { font-size: 34px; margin-top: 48px; }
     .disclosure-header .page-title { margin-top: 32px; }
     .disclosure-header { margin-bottom: 20px; }
+    .vendor-filters { column-gap: 18px; }
     .disclosure-search { flex: 1 0 100%; max-width: none; }
-    .disclosure-table th, .disclosure-table td { padding-inline: 8px; }
+    .disclosure-table th, .disclosure-table td { padding-inline-end: 8px; }
     .disclosure-table .disclosure-id { width: 8rem; }
     .disclosure-table td.disclosure-id { font-size: .75rem; white-space: nowrap; }
     .disclosure-table .disclosure-severity { width: 5.25rem; }
@@ -617,13 +597,12 @@ a:focus-visible, button:focus-visible {
     .disclosure-mobile-vendor { display: block; }
     .disclosure-mobile-vendor .vendor-logo { width: 13px; height: 13px; }
     .disclosure-severity .badge { padding-inline: 5px; }
-    .disclosure-pagination { padding-inline: 10px; }
 }
 
 @media (max-width: 400px) {
     .disclosure-table .disclosure-id { width: 7.25rem; }
     .disclosure-table td.disclosure-id { font-size: .6875rem; }
     .disclosure-table .disclosure-severity { width: 4.625rem; }
-    .disclosure-table th button { gap: 4px; font-size: .75rem; }
+    .disclosure-table th button { gap: 4px; letter-spacing: .05em; }
     .disclosure-severity .badge { font-size: .75rem; }
 }
