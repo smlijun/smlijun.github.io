@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollSpy();
     initReveal();
     const path = window.location.pathname;
-    if (path.endsWith('vulnerabilities.html') || path.endsWith('/vulnerabilities')) {
+    if (document.getElementById('disclosure-explorer')) {
         loadVulnerabilities();
     }
     if (path.endsWith('blog.html') || path.endsWith('/blog')) {
@@ -115,35 +115,6 @@ function escapeHtml(s) {
     }[c]));
 }
 
-function renderVuln(vuln) {
-    const sev = (vuln.severity || 'medium').toLowerCase();
-    const cveText = escapeHtml(vuln.cve);
-    const cveCell = vuln.url
-        ? `<a href="${escapeHtml(vuln.url)}" target="_blank" rel="noopener">${cveText}</a>`
-        : cveText;
-    const descHtml = vuln.description
-        ? `<span class="desc">${escapeHtml(vuln.description)}</span>`
-        : '';
-    return `
-        <li>
-            <div class="cve">${cveCell}</div>
-            <div class="title">${escapeHtml(vuln.title)}${descHtml}</div>
-            <div class="sev ${sev}">${escapeHtml(sev)}</div>
-        </li>
-    `;
-}
-
-function renderVendor(vendor) {
-    const items = vendor.vulnerabilities.map(renderVuln).join('');
-    return `
-        <section class="vendor-block">
-            <h3 class="vendor-name">${escapeHtml(vendor.name)}</h3>
-            <p class="vendor-desc">${escapeHtml(vendor.description || '')}</p>
-            <ul class="vuln-list">${items}</ul>
-        </section>
-    `;
-}
-
 async function loadBlog() {
     const params = new URLSearchParams(window.location.search);
     const slug = params.get('post');
@@ -202,27 +173,156 @@ async function loadBlog() {
     }
 }
 
+const severityOrder = new Map([['critical', 4], ['high', 3], ['medium', 2], ['low', 1]]);
+const vendorLogos = new Map([
+    ['microsoft', '/assets/microsoft.png'],
+    ['apple', '/assets/apple.svg']
+]);
+
+function renderVendorLabel(vendor) {
+    const name = vendor.id === 'enterprise' ? 'Enterprise' : vendor.name;
+    const logo = vendorLogos.get(vendor.logo);
+    const icon = logo
+        ? `<img class="vendor-logo vendor-logo--${vendor.logo}" src="${logo}" alt="" width="16" height="16">`
+        : '';
+    return `<span class="vendor-label">${icon}${escapeHtml(name)}</span>`;
+}
+
+function renderDisclosureRow(row) {
+    const cve = escapeHtml(row.cve);
+    const link = /^https?:\/\//i.test(row.url)
+        ? `<a href="${escapeHtml(row.url)}" target="_blank" rel="noopener">${cve}</a>`
+        : cve;
+    const description = row.description
+        ? `<span class="disclosure-description">${escapeHtml(row.description)}</span>`
+        : '';
+    const vendor = renderVendorLabel(row.vendor);
+    return `
+        <tr>
+            <td class="disclosure-id">${link}</td>
+            <td>
+                <span class="disclosure-title">${escapeHtml(row.title)}</span>
+                ${description}
+                <span class="disclosure-mobile-vendor">${vendor}</span>
+            </td>
+            <td class="disclosure-vendor">${vendor}</td>
+            <td class="disclosure-severity"><span class="badge ${row.severity}">${row.severity}</span></td>
+        </tr>
+    `;
+}
+
+function showDisclosureExplorer(explorer, vendors) {
+    const pageSize = 12;
+    const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+    const compareCve = (a, b) => collator.compare(a.cve, b.cve);
+    const compare = {
+        cve: compareCve,
+        title: (a, b) => collator.compare(a.title, b.title),
+        vendor: (a, b) => collator.compare(a.vendor.name, b.vendor.name),
+        severity: (a, b) => (severityOrder.get(a.severity) || 0) - (severityOrder.get(b.severity) || 0)
+    };
+    const entries = vendors.flatMap(vendor => vendor.vulnerabilities.map(vuln => ({
+        ...vuln,
+        vendor,
+        hasCve: /^CVE-\d{4}-\d{4,}$/.test(vuln.cve),
+        severity: severityOrder.has(vuln.severity) ? vuln.severity : 'unrated',
+        searchText: [vuln.cve, vuln.title, vuln.description, vendor.name, ...(vuln.tags || [])]
+            .join(' ').toLowerCase()
+    })));
+    const filters = explorer.querySelector('#vendor-filters');
+    const search = explorer.querySelector('#disclosure-search');
+    const table = explorer.querySelector('#disclosure-table');
+    const rows = explorer.querySelector('#disclosure-rows');
+    const range = explorer.querySelector('#disclosure-range');
+    const empty = explorer.querySelector('#disclosure-empty');
+    const pagination = explorer.querySelector('#disclosure-page-buttons');
+    const previous = explorer.querySelector('#disclosure-prev');
+    const next = explorer.querySelector('#disclosure-next');
+    const sortButtons = [...table.querySelectorAll('[data-sort]')];
+    let activeVendor = '';
+    let sortKey = 'cve';
+    let descending = true;
+    let page = 0;
+
+    filters.innerHTML = '<button type="button" data-vendor="">All vendors</button>' +
+        vendors.map(vendor => `<button type="button" data-vendor="${escapeHtml(vendor.id)}">${renderVendorLabel(vendor)}</button>`).join('');
+    const vendorButtons = [...filters.querySelectorAll('[data-vendor]')];
+
+    function render() {
+        const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const matches = entries.filter(row =>
+            (!activeVendor || row.vendor.id === activeVendor) &&
+            terms.every(term => row.searchText.includes(term))
+        );
+        matches.sort((a, b) => {
+            if (sortKey === 'cve' && a.hasCve !== b.hasCve) return Number(b.hasCve) - Number(a.hasCve);
+            const comparison = compare[sortKey](a, b);
+            return (descending ? -comparison : comparison) || compareCve(b, a);
+        });
+
+        const start = page * pageSize;
+        const end = Math.min(start + pageSize, matches.length);
+        rows.innerHTML = matches.slice(start, end).map(renderDisclosureRow).join('');
+        table.hidden = !matches.length;
+        empty.hidden = Boolean(matches.length);
+        const hasPages = matches.length > pageSize;
+        const total = `${matches.length} disclosure${matches.length === 1 ? '' : 's'}`;
+        range.textContent = hasPages ? `${start + 1}–${end} of ${total}` : total;
+        pagination.hidden = !hasPages;
+        previous.disabled = page === 0;
+        next.disabled = end >= matches.length;
+        vendorButtons.forEach(button => button.setAttribute('aria-pressed', button.dataset.vendor === activeVendor));
+        sortButtons.forEach(button => {
+            const header = button.closest('th');
+            if (button.dataset.sort === sortKey) {
+                header.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
+            } else {
+                header.removeAttribute('aria-sort');
+            }
+        });
+    }
+
+    function firstPage() {
+        page = 0;
+        render();
+    }
+
+    vendorButtons.forEach(button => button.addEventListener('click', () => {
+        activeVendor = button.dataset.vendor;
+        firstPage();
+    }));
+    search.addEventListener('input', firstPage);
+    sortButtons.forEach(button => button.addEventListener('click', () => {
+        const key = button.dataset.sort;
+        descending = key === sortKey ? !descending : key === 'cve' || key === 'severity';
+        sortKey = key;
+        firstPage();
+    }));
+
+    function turnPage(step) {
+        page += step;
+        render();
+        table.focus({ preventScroll: true });
+        table.scrollIntoView({ block: 'start' });
+    }
+
+    previous.addEventListener('click', () => turnPage(-1));
+    next.addEventListener('click', () => turnPage(1));
+    render();
+    explorer.hidden = false;
+    return entries.filter(row => row.hasCve).length;
+}
+
 async function loadVulnerabilities() {
+    const summary = document.getElementById('disclosure-summary');
     try {
-        const response = await fetch('vulnerabilities.json');
-        const data = await response.json();
-
-        const totalCVEs = data.vendors
-            .flatMap(vendor => vendor.vulnerabilities)
-            .filter(vuln => /^CVE-\d{4}-\d{4,}$/.test(vuln.cve)).length;
-        const totalVendors = data.vendors.length;
-
-        const totalEl = document.getElementById('summary-total-cves');
-        if (totalEl) totalEl.textContent = totalCVEs;
-        const vendEl = document.getElementById('summary-total-vendors');
-        if (vendEl) vendEl.textContent = totalVendors;
-
-        const container = document.getElementById('vendors-container');
-        if (container) {
-            container.innerHTML = data.vendors.map(renderVendor).join('');
-            revealAll(container.querySelectorAll('.vendor-block'));
-        }
+        const response = await fetch('/vulnerabilities.json');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const { vendors } = await response.json();
+        const count = showDisclosureExplorer(document.getElementById('disclosure-explorer'), vendors);
+        summary.textContent = `${count} CVEs · ${vendors.length} vendors`;
     } catch (error) {
         console.error('Failed to load vulnerabilities:', error);
+        summary.textContent = 'Could not load disclosures. Refresh to try again.';
     }
 }

@@ -947,9 +947,17 @@
     {
       "id": "apple",
       "name": "Apple",
-      "description": "Webkit and ImageIO vulnerabilities affecting Safari and macOS",
+      "description": "Kernel, ImageIO, and WebKit vulnerabilities affecting macOS and Safari",
       "logo": "apple",
       "vulnerabilities": [
+        {
+          "cve": "CVE-2026-43739",
+          "title": "macOS Kernel Denial of Service Vulnerability",
+          "description": "",
+          "severity": "medium",
+          "tags": ["macOS", "Kernel", "DoS"],
+          "url": "https://support.apple.com/en-us/128067"
+        },
         {
           "cve": "CVE-2025-24086",
           "title": "Apple ImageIO Library Denial of Service Vulnerability",
